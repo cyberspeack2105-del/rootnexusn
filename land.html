@@ -1,0 +1,220 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>RootNexus | Welcome</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <style>
+        :root {
+            --bg-dark: #000814;
+            --accent-green: #00E5BC;
+            --accent-blue: #0088ff;
+            --glass-bg: rgba(0, 20, 40, 0.7);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-dark);
+            height: 100vh;
+            overflow: hidden;
+            font-family: "Source Sans Pro", Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Circuit Background Layer */
+        .circuit-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/circuit_bg.png');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) contrast(1.2);
+            z-index: 0;
+            opacity: 0.8;
+            animation: kenburns 40s ease-in-out infinite alternate;
+        }
+
+        @keyframes kenburns {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.15) translate(-2%, -2%);
+            }
+        }
+
+        /* Dark Overlay Gradient */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0, 12, 28, 0.4) 0%, rgba(0, 8, 20, 0.9) 100%);
+            z-index: 1;
+        }
+
+        /* Scanning Line Effect */
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 229, 188, 0.03) 50.1%);
+            background-size: 100% 4px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .splash-container {
+            position: relative;
+            text-align: center;
+            z-index: 10;
+            padding: 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 1px solid rgba(0, 229, 188, 0.2);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 229, 188, 0.1);
+        }
+
+        .splash-logo {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-green);
+            filter: drop-shadow(0 0 25px rgba(0, 229, 188, 0.5));
+            animation: float 4s ease-in-out infinite, pulse-border 2s ease-in-out infinite alternate;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .splash-logo:hover {
+            transform: scale(1.05) rotate(5deg);
+            filter: drop-shadow(0 0 40px rgba(0, 229, 188, 0.8));
+            border-color: #fff;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes pulse-border {
+            from {
+                box-shadow: 0 0 15px rgba(0, 229, 188, 0.3);
+            }
+
+            to {
+                box-shadow: 0 0 30px rgba(0, 229, 188, 0.6);
+            }
+        }
+
+        .enter-text {
+            margin-top: 35px;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            letter-spacing: 0.6em;
+            font-size: 0.9em;
+            font-weight: 600;
+            opacity: 0.8;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            padding: 12px 30px;
+            border: 1px solid var(--accent-green);
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            background: rgba(0, 229, 188, 0.05);
+        }
+
+        .enter-text:hover {
+            opacity: 1;
+            letter-spacing: 0.7em;
+            background: var(--accent-green);
+            color: var(--bg-dark);
+            box-shadow: 0 0 30px var(--accent-green);
+        }
+
+        /* Decorative Corners */
+        .corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent-green);
+            opacity: 0.5;
+        }
+
+        .top-left {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .top-right {
+            top: 20px;
+            right: 20px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="circuit-bg"></div>
+    <div class="overlay"></div>
+    <div class="scanline"></div>
+
+    <div class="splash-container">
+        <div class="corner top-left"></div>
+        <div class="corner top-right"></div>
+        <div class="corner bottom-left"></div>
+        <div class="corner bottom-right"></div>
+
+        <a href="index.html">
+            <img src="images/root.jpeg" alt="RootNexus" class="splash-logo">
+        </a>
+        <br>
+        <a href="index.html" class="enter-text">INITIALIZE CORE</a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</body>
+
+</html>

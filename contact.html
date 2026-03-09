@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Contact | RootNexus Technologies</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00f2ff",
+                        "secondary": "#06f957",
+                        "background-dark": "#030712",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            font-feature-settings: 'liga';
+        }
+
+        .landscape-overlay {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45%;
+            background: linear-gradient(to top, rgba(0, 242, 255, 0.08) 0%, transparent 100%);
+            transform: perspective(600px) rotateX(55deg);
+            transform-origin: bottom;
+            background-image:
+                linear-gradient(rgba(0, 242, 255, 0.15) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.15) 1.5px, transparent 1.5px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 0 60px;
+            }
+        }
+
+        .glass-card {
+            background: rgba(0, 242, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 242, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 242, 255, 0.3);
+            background: rgba(0, 242, 255, 0.05);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+        }
+
+        .input-glass {
+            background: rgba(255, 255, 255, 0.02) !important;
+            border: 1px solid rgba(0, 242, 255, 0.1) !important;
+            transition: all 0.3s ease;
+            color: #fff !important;
+        }
+
+        .input-glass:focus {
+            border-color: rgba(0, 242, 255, 0.5) !important;
+            background: rgba(0, 242, 255, 0.05) !important;
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+            outline: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark font-display text-slate-100 antialiased relative overflow-x-hidden">
+
+    <!-- Cinematic Background -->
+    <div class="landscape-overlay"></div>
+    <div
+        class="fixed inset-0 bg-gradient-to-b from-transparent via-transparent to-background-dark/90 pointer-events-none z-[-1]">
+    </div>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 w-full border-b border-primary/10 bg-background-dark/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="flex items-center gap-4">
+                    <div
+                        class="flex-shrink-0 size-10 bg-primary/20 rounded-lg flex items-center justify-center border border-primary/30 overflow-hidden">
+                        <img src="images/brand_logo.png" alt="Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-xl font-bold tracking-tight leading-none">RootNexus</h1>
+                        <span class="text-[10px] uppercase tracking-widest text-primary font-semibold">Digital
+                            Core</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="index.html">Home</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="services.html">Services</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="portfolio.html">Portfolio</a>
+                <a class="text-sm font-medium text-primary" href="contact.html">Contact</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="portfolio.html"
+                    class="px-5 py-2.5 bg-primary text-background-dark font-bold rounded-lg text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(0,242,255,0.3)]">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <!-- Breadcrumbs -->
+        <nav class="flex items-center gap-2 mb-8 text-sm font-medium text-slate-500">
+            <a class="hover:text-primary transition-colors" href="index.html">Home</a>
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <span class="text-primary font-bold">Contact</span>
+        </nav>
+
+        <!-- Page Header -->
+        <div class="mb-20 animate-in fade-in slide-in-from-bottom-5 duration-700">
+            <div
+                class="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-6">
+                Connect With Us
+            </div>
+            <h2 class="text-5xl md:text-7xl font-black mb-6 tracking-tight max-w-3xl glow-text">
+                Initialize <span
+                    class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Communication</span>
+            </h2>
+            <p class="text-xl text-slate-400 max-w-2xl leading-relaxed">
+                Ready to architect your next digital leap? Our engineering core is online and ready for connection.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <!-- Contact Form Section -->
+            <div class="glass-card p-8 md:p-12 rounded-3xl border-primary/20 shadow-[0_0_50px_rgba(0,0,0,0.3)]">
+                <h3 class="text-2xl font-black mb-8 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">send</span>
+                    Send Transmission
+                </h3>
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label
+                                class="block text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-2">Identifier</label>
+                            <input type="text" placeholder="Your Name"
+                                class="w-full px-5 py-4 rounded-xl input-glass font-medium text-sm">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-2">Connection
+                                Point</label>
+                            <input type="email" placeholder="Email Address"
+                                class="w-full px-5 py-4 rounded-xl input-glass font-medium text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-2">Subject
+                            Header</label>
+                        <input type="text" placeholder="Project Inquiry"
+                            class="w-full px-5 py-4 rounded-xl input-glass font-medium text-sm">
+                    </div>
+                    <div>
+                        <label
+                            class="block text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-2">Protocol
+                            Message</label>
+                        <textarea rows="5" placeholder="Describe your digital vision..."
+                            class="w-full px-5 py-4 rounded-xl input-glass font-medium text-sm resize-none"></textarea>
+                    </div>
+                    <button
+                        class="w-full py-5 bg-primary text-background-dark font-black rounded-xl hover:shadow-[0_0_30px_rgba(0,242,255,0.4)] transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-sm">
+                        Initialize Transmission <span class="material-symbols-outlined">rocket_launch</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact Info & Visual -->
+            <div class="space-y-10">
+                <!-- Info Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6 rounded-2xl flex items-center gap-5 group">
+                        <div
+                            class="size-12 bg-primary/20 rounded-xl flex items-center justify-center border border-primary/30 group-hover:bg-primary transition-colors">
+                            <span
+                                class="material-symbols-outlined text-primary group-hover:text-background-dark transition-colors">mail</span>
+                        </div>
+                        <div>
+                            <span
+                                class="block text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-1">Email
+                                Terminal</span>
+                            <a href="mailto:rootnexus86@gmail.com"
+                                class="font-bold text-sm hover:text-primary transition-colors">rootnexus86@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl flex items-center gap-5 group">
+                        <div
+                            class="size-12 bg-secondary/20 rounded-xl flex items-center justify-center border border-secondary/30 group-hover:bg-secondary transition-colors">
+                            <span
+                                class="material-symbols-outlined text-secondary group-hover:text-background-dark transition-colors">call</span>
+                        </div>
+                        <div>
+                            <span
+                                class="block text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-1">Direct
+                                Uplink</span>
+                            <a href="tel:+917012402897"
+                                class="font-bold text-sm hover:text-secondary transition-colors">+91 7012402897</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl flex items-center gap-5 group">
+                    <div
+                        class="size-12 bg-primary/20 rounded-xl flex items-center justify-center border border-primary/30">
+                        <span class="material-symbols-outlined text-primary">location_on</span>
+                    </div>
+                    <div>
+                        <span
+                            class="block text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-1">Geographic
+                            Node</span>
+                        <p class="font-bold text-sm">Kanthalloor, Kerala, Digital Ecosystem</p>
+                    </div>
+                </div>
+
+                <!-- AI Visual -->
+                <div class="aspect-video w-full rounded-3xl overflow-hidden border border-primary/10 relative group">
+                    <div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent"></div>
+                    <img src="images/contact_hero.png" alt="Global Connectivity Map"
+                        class="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-1000">
+                    <div class="absolute bottom-8 left-8">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="size-2 rounded-full bg-secondary animate-pulse"></span>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-secondary">Operational
+                                Grid</span>
+                        </div>
+                        <p class="text-xs text-slate-400 font-medium">Serving clients across global digital ecosystems
+                            from our Kerala HQ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary/5 border-t border-primary/10 py-16 mt-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12">
+            <div class="col-span-2 md:col-span-2 flex flex-col items-center md:items-start text-center md:text-left">
+                <div class="flex items-center gap-3 mb-6">
+                    <div
+                        class="size-8 bg-primary/20 rounded-lg flex items-center justify-center border border-primary/30 overflow-hidden">
+                        <img src="images/brand_logo.png" alt="Logo" class="w-full h-full object-cover">
+                    </div>
+                    <h2 class="text-xl font-bold">RootNexus</h2>
+                </div>
+                <p class="text-slate-400 max-w-sm mb-8 text-sm md:text-base">Building the digital foundation for the
+                    world's most innovative
+                    companies. High-performance software for complex challenges.</p>
+                <div class="flex gap-4 justify-center md:justify-start">
+                    <a href="https://wa.me/917012402897" target="_blank"
+                        class="size-10 rounded-lg border border-primary/20 flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all">
+                        <span class="material-symbols-outlined text-sm">chat</span>
+                    </a>
+                    <a href="https://www.instagram.com/root_nexusr" target="_blank"
+                        class="size-10 rounded-lg border border-primary/20 flex items-center justify-center hover:bg-secondary hover:text-background-dark transition-all">
+                        <span class="material-symbols-outlined text-sm">camera</span>
+                    </a>
+                    <a href="tel:+917012402897"
+                        class="size-10 rounded-lg border border-primary/20 flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all">
+                        <span class="material-symbols-outlined text-sm">call</span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <h4 class="font-bold mb-6 text-primary uppercase text-[10px] tracking-[0.3em]">Solutions</h4>
+                <ul class="space-y-4 text-xs text-slate-400 font-bold uppercase tracking-widest">
+                    <li><a class="hover:text-primary transition-colors" href="services.html">Software</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="services.html">Applications</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="services.html">AI Systems</a></li>
+                </ul>
+            </div>
+            <div class="col-span-1 md:col-span-1">
+                <h4 class="font-bold mb-6 text-secondary uppercase text-[10px] tracking-[0.3em]">Company</h4>
+                <ul class="space-y-4 text-xs text-slate-400 font-bold uppercase tracking-widest">
+                    <li><a class="hover:text-secondary transition-colors" href="index.html">Home</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="services.html">Services</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="portfolio.html">Portfolio</a></li>
+                    <li><a class="hover:text-secondary transition-colors" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-primary/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase font-bold tracking-widest text-slate-500">
+            <p>© 2026 RAJU | RootNexus Technologies</p>
+            <p class="flex items-center gap-2">Designed for <span class="text-primary">Performance</span></p>
+        </div>
+    </footer>
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/917012402897" target="_blank"
+        class="fixed bottom-8 right-8 z-[100] group flex items-center justify-center">
+        <div class="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-25 group-hover:hidden"></div>
+        <div
+            class="relative bg-green-500 size-14 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.4)] border-2 border-white/20 hover:scale-110 transition-transform duration-300">
+            <svg class="size-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                    d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.181-2.587-5.766-5.764-5.766zm3.392 8.221c-.142.399-.833.723-1.141.774-.285.048-.654.08-1.57-.291-1.18-.475-2.181-1.619-2.766-2.427-.059-.082-.102-.139-.102-.139-.071-.09-.548-.716-.548-1.378 0-.662.348-.988.473-1.121.125-.132.271-.165.362-.165.09 0 .181.001.259.006.082.003.194-.031.304.236.113.273.387.943.421 1.012.033.069.056.148.01.24-.045.092-.068.148-.136.227-.068.079-.144.177-.205.239-.068.068-.139.143-.06.279.079.136.353.582.757.941.52.463.959.607 1.095.676.136.069.215.057.295-.034.079-.092.342-.399.432-.536.09-.136.181-.113.305-.069.124.045.789.373.926.441.136.069.227.102.259.16.033.057.033.328-.109.721z" />
+            </svg>
+        </div>
+    </a>
+</body>
+
+</html>
